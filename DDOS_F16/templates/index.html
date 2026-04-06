@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DDOS_F16 | Red Team Automation Platform</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <!-- Matrix Background -->
+    <canvas id="matrix"></canvas>
+
+    <!-- Glitch Overlay -->
+    <div class="glitch-overlay"></div>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <h1 class="glitch-text" data-text="DDOS_F16">DDOS_F16</h1>
+            <p class="subtitle">RED TEAM AUTOMATION PLATFORM</p>
+            <div class="status-bar">
+                <span class="status-indicator online"></span>
+                <span>SYSTEM ONLINE</span>
+                <span class="time" id="currentTime"></span>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main>
+            <!-- Tools Section -->
+            <section class="panel tools-panel">
+                <h2><span class="icon">⚡</span> AVAILABLE TOOLS</h2>
+                <div class="tools-grid" id="toolsGrid">
+                    <!-- Tools will be loaded dynamically -->
+                    <div class="tool-card loading">
+                        <div class="tool-name">LOADING...</div>
+                        <div class="tool-status">INITIALIZING</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Control Panel -->
+            <section class="panel control-panel">
+                <h2><span class="icon">🎯</span> OPERATION CONTROL</h2>
+                <form id="scanForm">
+                    <div class="form-group">
+                        <label for="toolSelect">SELECT TOOL:</label>
+                        <select id="toolSelect" name="tool" required>
+                            <option value="">-- SELECT TOOL --</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="targetInput">TARGET:</label>
+                        <input type="text" id="targetInput" name="target" placeholder="e.g., 192.168.1.1 or example.com" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="optionsInput">OPTIONS (Optional):</label>
+                        <input type="text" id="optionsInput" name="options" placeholder="-sV -O --script=vuln">
+                    </div>
+                    
+                    <button type="submit" class="btn-glitch">
+                        <span>INITIATE SCAN</span>
+                        <div class="glitch-effect"></div>
+                    </button>
+                </form>
+            </section>
+
+            <!-- Terminal Output -->
+            <section class="panel terminal-panel">
+                <h2><span class="icon">💻</span> TERMINAL OUTPUT</h2>
+                <div class="terminal" id="terminalOutput">
+                    <div class="terminal-line">[SYSTEM] DDOS_F16 initialized successfully...</div>
+                    <div class="terminal-line">[SYSTEM] Waiting for command...</div>
+                    <div class="terminal-cursor">_</div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer>
+            <p>DDOS_F16 &copy; 2024 | RED TEAM OPERATIONS | AUTHORIZED USE ONLY</p>
+            <div class="warning">⚠️ WARNING: FOR EDUCATIONAL AND AUTHORIZED TESTING ONLY</div>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
